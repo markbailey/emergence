@@ -1,0 +1,46 @@
+import { z } from "zod";
+
+/** Personality traits, each 0-100. */
+export const PersonalityProfileSchema = z.object({
+  introversion: z.number().min(0).max(100),
+  agreeableness: z.number().min(0).max(100),
+  curiosity: z.number().min(0).max(100),
+  neuroticism: z.number().min(0).max(100),
+  energy_level: z.number().min(0).max(100),
+});
+export type PersonalityProfile = z.infer<typeof PersonalityProfileSchema>;
+
+/** Mood: numeric score 0-100 plus categorical level. */
+export const MoodStateSchema = z.object({
+  score: z.number().min(0).max(100),
+  level: z.enum(["happy", "neutral", "unhappy", "miserable"]),
+});
+export type MoodState = z.infer<typeof MoodStateSchema>;
+
+/** Short-term and long-term memory banks. */
+export const SimMemorySchema = z.object({
+  short_term: z.string().array(),
+  long_term: z.string().array(),
+});
+export type SimMemory = z.infer<typeof SimMemorySchema>;
+
+/** Full sim entity schema. */
+export const SimEntitySchema = z.object({
+  id: z.string(),
+  species: z.string(),
+  name: z.string(),
+  personality: PersonalityProfileSchema,
+  needs: z.record(z.string(), z.number().min(0).max(100)),
+  mood: MoodStateSchema,
+  memory: SimMemorySchema,
+  relationships: z.record(z.string(), z.string()),
+  location: z.string(),
+  state: z.enum(["awake", "asleep", "passed_out"]),
+  age: z.number(),
+  backstory: z.string(),
+  quirks: z.string().array(),
+  schedule_tendency: z.string(),
+  appearance: z.string(),
+  model: z.string(),
+});
+export type SimEntity = z.infer<typeof SimEntitySchema>;
