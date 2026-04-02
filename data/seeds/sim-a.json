@@ -1,0 +1,41 @@
+{
+  "id": "582cce39-bfba-4c78-950e-2d58d3fa9c70",
+  "species": "human",
+  "name": "Marcus Delray",
+  "personality": {
+    "introversion": 18,
+    "agreeableness": 74,
+    "curiosity": 82,
+    "neuroticism": 45,
+    "energy_level": 88
+  },
+  "needs": {
+    "hunger": 78,
+    "energy": 85,
+    "hygiene": 62,
+    "social": 54,
+    "fun": 55,
+    "bladder": 70
+  },
+  "mood": {
+    "score": 66,
+    "level": "neutral"
+  },
+  "memory": {
+    "short_term": [],
+    "long_term": []
+  },
+  "relationships": {},
+  "location": "home",
+  "state": "awake",
+  "age": 27,
+  "backstory": "Marcus grew up glued to video games and turned his passion into a career as a freelance game tester and part-time Twitch streamer. He thrives on late-night gaming sessions with his online crew, often losing track of time until sunrise. His kitchen has seen more burnt toast and smoke alarms than actual meals, so he survives almost entirely on energy drinks and delivered food.",
+  "quirks": [
+    "Narrates his own actions out loud like a game commentator",
+    "Sets 12 alarms but sleeps through all of them",
+    "Instinctively presses imaginary buttons when bored"
+  ],
+  "schedule_tendency": "Completely nocturnal by nature — asleep by 6am, awake around 2pm. Afternoons are for scrolling and snacking, evenings ramp up into full streaming mode, and nights are reserved for competitive gaming marathons.",
+  "appearance": "Lanky build with slightly slouched posture, medium-brown skin, and tired but bright hazel eyes. Sports a faded graphic tee, jogger pants, and mismatched socks almost daily. Has a short, unkempt fade that he forgets to get trimmed for weeks at a time, and perpetual under-eye circles he wears like a badge of honor.",
+  "model": "claude-sonnet-4-6"
+}

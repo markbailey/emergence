@@ -59,7 +59,13 @@ The character is a ${species}. Return ONLY valid JSON with these exact fields:
     throw new Error("No text in response");
   }
 
-  const parsed = JSON.parse(textBlock.text);
+  // Strip markdown code fences if present
+  let jsonText = textBlock.text.trim();
+  if (jsonText.startsWith("```")) {
+    jsonText = jsonText.replace(/^```(?:json)?\s*/, "").replace(/\s*```$/, "");
+  }
+
+  const parsed = JSON.parse(jsonText);
 
   // Build the full entity with defaults and computed fields
   const entity = {
