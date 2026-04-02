@@ -8,13 +8,13 @@ export const CLAUDE_MODELS = [
 ] as const;
 export type ClaudeModel = (typeof CLAUDE_MODELS)[number];
 
-/** Personality traits, each 0-100. */
+/** Personality traits, each 0-100 integer. */
 export const PersonalityProfileSchema = z.object({
-  introversion: z.number().min(0).max(100),
-  agreeableness: z.number().min(0).max(100),
-  curiosity: z.number().min(0).max(100),
-  neuroticism: z.number().min(0).max(100),
-  energy_level: z.number().min(0).max(100),
+  introversion: z.number().int().min(0).max(100),
+  agreeableness: z.number().int().min(0).max(100),
+  curiosity: z.number().int().min(0).max(100),
+  neuroticism: z.number().int().min(0).max(100),
+  energy_level: z.number().int().min(0).max(100),
 });
 export type PersonalityProfile = z.infer<typeof PersonalityProfileSchema>;
 
@@ -34,7 +34,7 @@ export type SimMemory = z.infer<typeof SimMemorySchema>;
 
 /** Full sim entity schema. */
 export const SimEntitySchema = z.object({
-  id: z.string(),
+  id: z.string().uuid(),
   species: z.string(),
   name: z.string(),
   personality: PersonalityProfileSchema,
@@ -44,7 +44,7 @@ export const SimEntitySchema = z.object({
   relationships: z.record(z.string(), z.string()),
   location: z.string(),
   state: z.enum(["awake", "asleep", "passed_out"]),
-  age: z.number(),
+  age: z.number().int().nonnegative(),
   backstory: z.string(),
   quirks: z.string().array(),
   schedule_tendency: z.string(),

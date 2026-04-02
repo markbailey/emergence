@@ -10,7 +10,9 @@ import {
 /**
  * Generate a full sim entity from a seed description by calling Claude.
  *
- * @param seed    - Must be trusted input; do not pass unsanitized user content.
+ * @param seed    - Short text description of the sim. Untrusted input is safe:
+ *                   the seed is interpolated into the user message only (never system),
+ *                   and Claude's response is validated through Zod before use.
  * @param species - the species of the sim entity
  * @param client  - optional Anthropic client (pass a mock for tests)
  */

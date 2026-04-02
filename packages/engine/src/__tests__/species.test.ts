@@ -58,17 +58,19 @@ describe("SpeciesConfigSchema", () => {
     const parsed = SpeciesConfigSchema.parse(human);
     const needMap = new Map(parsed.needs.map((n) => [n.name, n]));
 
-    it("hunger: decay -5, eat actions from fridge/stove", () => {
+    it("hunger: decay -5, eat_snack from fridge and cook from stove", () => {
       const hunger = needMap.get("hunger")!;
       expect(hunger.decayRate).toBe(-5);
-      const actionNames = hunger.satisfyingActions.map((a) => a.name);
-      expect(actionNames).toContain("eat");
-      const eatActions = hunger.satisfyingActions.filter(
-        (a) => a.name === "eat",
+      const snack = hunger.satisfyingActions.find(
+        (a) => a.name === "eat_snack",
       );
-      const requiredObjects = eatActions.map((a) => a.requiredObject);
-      expect(requiredObjects).toContain("fridge");
-      expect(requiredObjects).toContain("stove");
+      expect(snack).toBeDefined();
+      expect(snack!.needDelta).toBe(40);
+      expect(snack!.requiredObject).toBe("fridge");
+      const cook = hunger.satisfyingActions.find((a) => a.name === "cook");
+      expect(cook).toBeDefined();
+      expect(cook!.needDelta).toBe(40);
+      expect(cook!.requiredObject).toBe("stove");
     });
 
     it("energy: decay -4, sleep action on bed", () => {

@@ -45,7 +45,7 @@ function mockClient(resolvedValue: unknown) {
     messages: {
       create: vi.fn().mockResolvedValue(resolvedValue),
     },
-  } as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  } as any;
 }
 
 describe("generateSimFromSeed", () => {

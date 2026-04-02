@@ -1,5 +1,7 @@
 // Entity schemas and types
 export {
+  CLAUDE_MODELS,
+  type ClaudeModel,
   PersonalityProfileSchema,
   type PersonalityProfile,
   MoodStateSchema,

@@ -9,7 +9,7 @@ import {
 
 function validEntity(): SimEntity {
   return {
-    id: "sim-001",
+    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     species: "human",
     name: "Alice",
     personality: {
@@ -19,7 +19,7 @@ function validEntity(): SimEntity {
       neuroticism: 30,
       energy_level: 60,
     },
-    needs: { hunger: 40, energy: 70, social: 55 },
+    needs: { hunger: 40, energy: 70, hygiene: 85, social: 55, fun: 60, bladder: 90 },
     mood: { score: 72, level: "happy" },
     memory: {
       short_term: ["saw a bird", "ate lunch"],
