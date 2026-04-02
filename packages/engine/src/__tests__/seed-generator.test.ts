@@ -129,6 +129,29 @@ describe("generateSimFromSeed", () => {
     ).rejects.toThrow("Failed to parse Claude response as JSON:");
   });
 
+  it("throws when Claude response parses as a non-object (null, array, string)", async () => {
+    const nullClient = mockClient({
+      content: [{ type: "text" as const, text: "null" }],
+    });
+    await expect(
+      generateSimFromSeed("seed", "human", nullClient),
+    ).rejects.toThrow("Expected JSON object");
+
+    const arrayClient = mockClient({
+      content: [{ type: "text" as const, text: "[1, 2, 3]" }],
+    });
+    await expect(
+      generateSimFromSeed("seed", "human", arrayClient),
+    ).rejects.toThrow("Expected JSON object");
+
+    const stringClient = mockClient({
+      content: [{ type: "text" as const, text: '"just a string"' }],
+    });
+    await expect(
+      generateSimFromSeed("seed", "human", stringClient),
+    ).rejects.toThrow("Expected JSON object");
+  });
+
   it("strips markdown code fences from Claude response", async () => {
     const profile = validProfile();
     const fenced = "```json\n" + JSON.stringify(profile) + "\n```";

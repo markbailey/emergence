@@ -73,11 +73,17 @@ export async function generateSimFromSeed(
 
   let parsed: Record<string, unknown>;
   try {
-    parsed = JSON.parse(jsonText);
+    const raw: unknown = JSON.parse(jsonText);
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+      throw new Error("Expected JSON object from Claude, got " + typeof raw);
+    }
+    parsed = raw as Record<string, unknown>;
   } catch (e) {
     throw new Error(
-      "Failed to parse Claude response as JSON: " +
-        (e instanceof Error ? e.message : String(e)),
+      e instanceof Error && e.message.startsWith("Expected JSON object")
+        ? e.message
+        : "Failed to parse Claude response as JSON: " +
+          (e instanceof Error ? e.message : String(e)),
     );
   }
 
