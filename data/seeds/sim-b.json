@@ -1,0 +1,41 @@
+{
+  "id": "1f849ecf-1f9f-489d-b6dc-b9e2d9471048",
+  "species": "human",
+  "name": "Claire Nettleton",
+  "personality": {
+    "introversion": 78,
+    "agreeableness": 48,
+    "curiosity": 85,
+    "neuroticism": 72,
+    "energy_level": 65
+  },
+  "needs": {
+    "hunger": 72,
+    "energy": 88,
+    "hygiene": 95,
+    "social": 55,
+    "fun": 63,
+    "bladder": 70
+  },
+  "mood": {
+    "score": 68,
+    "level": "happy"
+  },
+  "memory": {
+    "short_term": [],
+    "long_term": []
+  },
+  "relationships": {},
+  "location": "home",
+  "state": "awake",
+  "age": 32,
+  "backstory": "Claire grew up in a small, cluttered household with four siblings and swore to herself that her adult home would be a sanctuary of order and calm. She works as a technical writer for a software firm, a job that lets her indulge her love of precision and leaves her evenings free for reading. She has a small but carefully curated apartment where every book is alphabetized and every surface is wiped down before bed.",
+  "quirks": [
+    "Leaves pointed sticky notes near messes rather than confronting people directly",
+    "Cannot start her day without making the bed and brewing tea in a specific ritualistic order",
+    "Dog-ears pages in books belonging to others and quietly judges everyone who notices"
+  ],
+  "schedule_tendency": "Wakes at 5:45 AM without an alarm, completes a rigid morning routine by 7:30 AM, prefers to front-load productivity and wind down with reading by 9 PM sharp",
+  "appearance": "Slim build with straight dark brown hair kept in a neat low bun, sharp hazel eyes behind thin wire-framed glasses, typically dressed in pressed linen or cotton in muted earth tones, always looks like she just stepped out of a catalog even on casual days",
+  "model": "claude-opus-4-6"
+}
