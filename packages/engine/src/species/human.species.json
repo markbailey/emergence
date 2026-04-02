@@ -1,0 +1,51 @@
+{
+  "speciesName": "human",
+  "needs": [
+    {
+      "name": "hunger",
+      "decayRate": -5,
+      "satisfyingActions": [
+        { "name": "eat", "needDelta": 40, "requiredObject": "fridge" },
+        { "name": "eat", "needDelta": 40, "requiredObject": "stove" }
+      ]
+    },
+    {
+      "name": "energy",
+      "decayRate": -4,
+      "satisfyingActions": [
+        { "name": "sleep", "needDelta": 60, "requiredObject": "bed" }
+      ]
+    },
+    {
+      "name": "hygiene",
+      "decayRate": -2,
+      "satisfyingActions": [
+        { "name": "shower", "needDelta": 50, "requiredObject": "shower" }
+      ]
+    },
+    {
+      "name": "social",
+      "decayRate": -3,
+      "satisfyingActions": [
+        { "name": "talk", "needDelta": 20, "requiredObject": null },
+        { "name": "talk", "needDelta": 30, "requiredObject": null }
+      ]
+    },
+    {
+      "name": "fun",
+      "decayRate": -3,
+      "satisfyingActions": [
+        { "name": "watch_tv", "needDelta": 20, "requiredObject": "tv" },
+        { "name": "read", "needDelta": 15, "requiredObject": "bookshelf" },
+        { "name": "garden", "needDelta": 10, "requiredObject": "garden" }
+      ]
+    },
+    {
+      "name": "bladder",
+      "decayRate": -6,
+      "satisfyingActions": [
+        { "name": "use_toilet", "needDelta": 100, "requiredObject": "toilet" }
+      ]
+    }
+  ]
+}
