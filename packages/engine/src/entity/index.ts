@@ -8,3 +8,5 @@ export {
   SimEntitySchema,
   type SimEntity,
 } from "./entity.schema.js";
+
+export { selectModel } from "./model-selection.js";
