@@ -12,7 +12,14 @@ function readSeed(file: string) {
   return JSON.parse(raw);
 }
 
-const EXPECTED_NEEDS = ["hunger", "energy", "hygiene", "social", "fun", "bladder"];
+const EXPECTED_NEEDS = [
+  "hunger",
+  "energy",
+  "hygiene",
+  "social",
+  "fun",
+  "bladder",
+];
 
 describe("MVP seed files", () => {
   const cases = [

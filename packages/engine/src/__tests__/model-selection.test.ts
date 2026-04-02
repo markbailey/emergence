@@ -3,7 +3,9 @@ import { selectModel } from "../entity/model-selection.js";
 import type { PersonalityProfile } from "../entity/index.js";
 
 /** Helper: builds a full PersonalityProfile with defaults you can override. */
-function profile(overrides: Partial<PersonalityProfile> = {}): PersonalityProfile {
+function profile(
+  overrides: Partial<PersonalityProfile> = {},
+): PersonalityProfile {
   return {
     introversion: 50,
     agreeableness: 50,

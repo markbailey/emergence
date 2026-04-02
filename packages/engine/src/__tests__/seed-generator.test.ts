@@ -32,7 +32,8 @@ function validProfile(overrides: Record<string, unknown> = {}) {
     },
     mood: { score: 65, level: "happy" },
     quirks: ["talks to plants", "hums while cooking", "collects odd stones"],
-    schedule_tendency: "Early riser, prefers mornings for work, evenings for socialising.",
+    schedule_tendency:
+      "Early riser, prefers mornings for work, evenings for socialising.",
     appearance: "Tall with silver-streaked dark hair and green eyes.",
     ...overrides,
   };
@@ -52,7 +53,11 @@ describe("generateSimFromSeed", () => {
     const profile = validProfile();
     const client = mockClient(mockResponse(profile));
 
-    const entity = await generateSimFromSeed("wandering herbalist", "human", client);
+    const entity = await generateSimFromSeed(
+      "wandering herbalist",
+      "human",
+      client,
+    );
 
     // Must conform to schema
     expect(() => SimEntitySchema.parse(entity)).not.toThrow();
@@ -99,7 +104,9 @@ describe("generateSimFromSeed", () => {
     const incomplete = { name: "Missing Fields" }; // missing most required fields
     const client = mockClient(mockResponse(incomplete));
 
-    await expect(generateSimFromSeed("seed", "human", client)).rejects.toThrow();
+    await expect(
+      generateSimFromSeed("seed", "human", client),
+    ).rejects.toThrow();
   });
 
   it("throws when Claude response contains no text block", async () => {
@@ -115,7 +122,9 @@ describe("generateSimFromSeed", () => {
       content: [{ type: "text", text: "not json at all" }],
     });
 
-    await expect(generateSimFromSeed("seed", "human", client)).rejects.toThrow();
+    await expect(
+      generateSimFromSeed("seed", "human", client),
+    ).rejects.toThrow();
   });
 
   // --- Model assignment tests ---
@@ -150,7 +159,11 @@ describe("generateSimFromSeed", () => {
     });
     const client = mockClient(mockResponse(profile));
 
-    const entity = await generateSimFromSeed("tortured artist", "human", client);
+    const entity = await generateSimFromSeed(
+      "tortured artist",
+      "human",
+      client,
+    );
 
     expect(entity.model).toBe("claude-opus-4-6");
   });

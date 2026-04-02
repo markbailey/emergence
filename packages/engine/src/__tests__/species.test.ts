@@ -48,7 +48,7 @@ describe("SpeciesConfigSchema", () => {
         expect(typeof action.needDelta).toBe("number");
         expect(
           action.requiredObject === null ||
-            typeof action.requiredObject === "string"
+            typeof action.requiredObject === "string",
         ).toBe(true);
       }
     }
@@ -64,7 +64,7 @@ describe("SpeciesConfigSchema", () => {
       const actionNames = hunger.satisfyingActions.map((a) => a.name);
       expect(actionNames).toContain("eat");
       const eatActions = hunger.satisfyingActions.filter(
-        (a) => a.name === "eat"
+        (a) => a.name === "eat",
       );
       const requiredObjects = eatActions.map((a) => a.requiredObject);
       expect(requiredObjects).toContain("fridge");
@@ -75,7 +75,7 @@ describe("SpeciesConfigSchema", () => {
       const energy = needMap.get("energy")!;
       expect(energy.decayRate).toBe(-4);
       const sleepAction = energy.satisfyingActions.find(
-        (a) => a.name === "sleep"
+        (a) => a.name === "sleep",
       );
       expect(sleepAction).toBeDefined();
       expect(sleepAction!.requiredObject).toBe("bed");
@@ -84,9 +84,7 @@ describe("SpeciesConfigSchema", () => {
     it("hygiene: decay -2, shower +50", () => {
       const hygiene = needMap.get("hygiene")!;
       expect(hygiene.decayRate).toBe(-2);
-      const shower = hygiene.satisfyingActions.find(
-        (a) => a.name === "shower"
-      );
+      const shower = hygiene.satisfyingActions.find((a) => a.name === "shower");
       expect(shower).toBeDefined();
       expect(shower!.needDelta).toBe(50);
     });
@@ -95,7 +93,7 @@ describe("SpeciesConfigSchema", () => {
       const social = needMap.get("social")!;
       expect(social.decayRate).toBe(-3);
       const talkActions = social.satisfyingActions.filter(
-        (a) => a.name === "talk"
+        (a) => a.name === "talk",
       );
       expect(talkActions.length).toBeGreaterThan(0);
       for (const action of talkActions) {
@@ -122,7 +120,7 @@ describe("SpeciesConfigSchema", () => {
       const bladder = needMap.get("bladder")!;
       expect(bladder.decayRate).toBe(-6);
       const toilet = bladder.satisfyingActions.find(
-        (a) => a.name === "use_toilet"
+        (a) => a.name === "use_toilet",
       );
       expect(toilet).toBeDefined();
       expect(toilet!.needDelta).toBe(100);

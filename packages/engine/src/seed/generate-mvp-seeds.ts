@@ -7,8 +7,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const seedsDir = resolve(__dirname, "../../../../data/seeds");
 
 const seeds = [
-  { file: "sim-a.json", seed: "Late-20s extroverted gamer who stays up all night and is terrible at cooking" },
-  { file: "sim-b.json", seed: "Early-30s tidy morning person who reads constantly and gets passive-aggressive about messes" },
+  {
+    file: "sim-a.json",
+    seed: "Late-20s extroverted gamer who stays up all night and is terrible at cooking",
+  },
+  {
+    file: "sim-b.json",
+    seed: "Early-30s tidy morning person who reads constantly and gets passive-aggressive about messes",
+  },
 ];
 
 async function main() {
@@ -22,4 +28,7 @@ async function main() {
   console.log("Done!");
 }
 
-main().catch((err) => { console.error(err); process.exit(1); });
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

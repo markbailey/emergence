@@ -140,9 +140,9 @@ describe("MoodStateSchema", () => {
 
   it("accepts all valid mood levels", () => {
     for (const level of ["happy", "neutral", "unhappy", "miserable"]) {
-      expect(
-        MoodStateSchema.safeParse({ score: 50, level }).success,
-      ).toBe(true);
+      expect(MoodStateSchema.safeParse({ score: 50, level }).success).toBe(
+        true,
+      );
     }
   });
 });

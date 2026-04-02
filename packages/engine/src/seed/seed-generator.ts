@@ -1,6 +1,10 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { randomUUID } from "node:crypto";
-import { SimEntitySchema, type SimEntity, selectModel } from "../entity/index.js";
+import {
+  SimEntitySchema,
+  type SimEntity,
+  selectModel,
+} from "../entity/index.js";
 
 /**
  * Generate a full sim entity from a seed description by calling Claude.
