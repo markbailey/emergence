@@ -44,7 +44,7 @@ export async function generateSimFromSeed(
     "fun": 50-100,
     "bladder": 50-100
   },
-  "mood": { "score": 50-80, "level": "happy" or "neutral" },
+  "mood": { "score": 50-80, "level": "happy" | "neutral" | "unhappy" | "miserable" },
   "quirks": ["quirk1", "quirk2", "quirk3"],
   "schedule_tendency": "description of daily schedule preference",
   "appearance": "physical appearance description"
