@@ -129,6 +129,47 @@ describe("generateSimFromSeed", () => {
     ).rejects.toThrow("Failed to parse Claude response as JSON:");
   });
 
+  it("strips markdown code fences from Claude response", async () => {
+    const profile = validProfile();
+    const fenced = "```json\n" + JSON.stringify(profile) + "\n```";
+    const client = mockClient({
+      content: [{ type: "text" as const, text: fenced }],
+    });
+
+    const entity = await generateSimFromSeed("seed", "human", client);
+
+    expect(() => SimEntitySchema.parse(entity)).not.toThrow();
+    expect(entity.name).toBe("Zara Nightshade");
+  });
+
+  it("strips bare code fences (no language tag) from Claude response", async () => {
+    const profile = validProfile();
+    const fenced = "```\n" + JSON.stringify(profile) + "\n```";
+    const client = mockClient({
+      content: [{ type: "text" as const, text: fenced }],
+    });
+
+    const entity = await generateSimFromSeed("seed", "human", client);
+
+    expect(entity.name).toBe("Zara Nightshade");
+  });
+
+  it("does not let Claude override id or species via response fields", async () => {
+    const profile = validProfile({
+      id: "evil-id",
+      species: "alien",
+    });
+    const client = mockClient(mockResponse(profile));
+
+    const entity = await generateSimFromSeed("seed", "human", client);
+
+    expect(entity.species).toBe("human");
+    expect(entity.id).not.toBe("evil-id");
+    expect(entity.id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
+    );
+  });
+
   // --- Model assignment tests ---
 
   it("assigns haiku model for simple personality", async () => {

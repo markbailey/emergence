@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { randomUUID } from "node:crypto";
 import {
   SimEntitySchema,
+  PersonalityProfileSchema,
   type SimEntity,
   selectModel,
 } from "../entity/index.js";
@@ -78,16 +79,22 @@ export async function generateSimFromSeed(
     );
   }
 
+  // Exclude id/species from parsed — Claude must not override these
+  const { id: _id, species: _species, ...safeFields } = parsed;
+
+  // Parse personality through Zod for type safety before selectModel
+  const personality = PersonalityProfileSchema.parse(safeFields.personality);
+
   // Build the full entity with defaults and computed fields
   const entity = {
+    ...safeFields,
     id: randomUUID(),
     species,
-    ...parsed,
     memory: { short_term: [], long_term: [] },
     relationships: {},
     location: "home",
     state: "awake" as const,
-    model: selectModel(parsed.personality),
+    model: selectModel(personality),
   };
 
   return SimEntitySchema.parse(entity);

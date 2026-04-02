@@ -19,7 +19,7 @@ function validEntity(): SimEntity {
       neuroticism: 30,
       energy_level: 60,
     },
-    needs: { hunger: 40, sleep: 70, social: 55 },
+    needs: { hunger: 40, energy: 70, social: 55 },
     mood: { score: 72, level: "happy" },
     memory: {
       short_term: ["saw a bird", "ate lunch"],
@@ -199,7 +199,7 @@ describe("needs validation", () => {
     expect(
       SimEntitySchema.safeParse({
         ...validEntity(),
-        needs: { hunger: 0, sleep: 100 },
+        needs: { hunger: 0, energy: 100 },
       }).success,
     ).toBe(true);
   });

@@ -89,17 +89,19 @@ describe("SpeciesConfigSchema", () => {
       expect(shower!.needDelta).toBe(50);
     });
 
-    it("social: decay -3, talk actions +15 to +30", () => {
+    it("social: decay -3, talk_casual +20 and talk_deep +30", () => {
       const social = needMap.get("social")!;
       expect(social.decayRate).toBe(-3);
-      const talkActions = social.satisfyingActions.filter(
-        (a) => a.name === "talk",
+      const casual = social.satisfyingActions.find(
+        (a) => a.name === "talk_casual",
       );
-      expect(talkActions.length).toBeGreaterThan(0);
-      for (const action of talkActions) {
-        expect(action.needDelta).toBeGreaterThanOrEqual(15);
-        expect(action.needDelta).toBeLessThanOrEqual(30);
-      }
+      expect(casual).toBeDefined();
+      expect(casual!.needDelta).toBe(20);
+      const deep = social.satisfyingActions.find(
+        (a) => a.name === "talk_deep",
+      );
+      expect(deep).toBeDefined();
+      expect(deep!.needDelta).toBe(30);
     });
 
     it("fun: decay -3, TV +20, books +15, garden +10", () => {

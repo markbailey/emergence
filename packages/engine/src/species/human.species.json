@@ -27,8 +27,8 @@
       "name": "social",
       "decayRate": -3,
       "satisfyingActions": [
-        { "name": "talk", "needDelta": 20, "requiredObject": null },
-        { "name": "talk", "needDelta": 30, "requiredObject": null }
+        { "name": "talk_casual", "needDelta": 20, "requiredObject": null },
+        { "name": "talk_deep", "needDelta": 30, "requiredObject": null }
       ]
     },
     {
