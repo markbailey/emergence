@@ -18,7 +18,16 @@ export const PersonalityProfileSchema = z.object({
 });
 export type PersonalityProfile = z.infer<typeof PersonalityProfileSchema>;
 
-/** Mood: numeric score 0-100 plus categorical level. */
+/**
+ * Mood: numeric score 0-100 plus categorical level.
+ *
+ * `score` and `level` are independent dimensions:
+ * - `score` provides numeric granularity (0-100).
+ * - `level` is a categorical label ("happy" | "neutral" | "unhappy" | "miserable").
+ *
+ * They are not required to be consistent (e.g., score 5 + level "happy" is valid).
+ * This is intentional: Claude sets both independently, and Zod validates types/ranges only.
+ */
 export const MoodStateSchema = z.object({
   score: z.number().min(0).max(100),
   level: z.enum(["happy", "neutral", "unhappy", "miserable"]),
@@ -38,6 +47,9 @@ export const SimEntitySchema = z.object({
   species: z.string(),
   name: z.string(),
   personality: PersonalityProfileSchema,
+  // Needs keys are intentionally not validated against species config at schema level.
+  // Cross-schema validation (ensuring entity needs match species-defined needs) is
+  // deferred to simulation runtime to allow flexibility across different species.
   needs: z.record(z.string(), z.number().min(0).max(100)),
   mood: MoodStateSchema,
   memory: SimMemorySchema,

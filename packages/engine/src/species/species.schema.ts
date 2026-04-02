@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const SatisfyingActionSchema = z.object({
   name: z.string().min(1),
+  /** Intentionally unconstrained — negative deltas are valid for penalty actions (e.g. junk food satisfies hunger but penalises hygiene). */
   needDelta: z.number(),
   requiredObject: z.string().nullable(),
 });

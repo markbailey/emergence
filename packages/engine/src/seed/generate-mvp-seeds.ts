@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 import { generateSimFromSeed } from "./seed-generator.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const seedsDir = resolve(__dirname, "../../../../data/seeds");
+// packages/engine/src/seed/ → packages/engine/ → monorepo root
+const engineRoot = resolve(__dirname, "../..");
+const seedsDir = resolve(engineRoot, "../../data/seeds");
 
 const seeds = [
   {

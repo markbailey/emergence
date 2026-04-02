@@ -5,8 +5,8 @@
       "name": "hunger",
       "decayRate": -5,
       "satisfyingActions": [
-        { "name": "eat_snack", "needDelta": 40, "requiredObject": "fridge" },
-        { "name": "cook", "needDelta": 40, "requiredObject": "stove" }
+        { "name": "eat_snack", "needDelta": 25, "requiredObject": "fridge" },
+        { "name": "cook", "needDelta": 50, "requiredObject": "stove" }
       ]
     },
     {

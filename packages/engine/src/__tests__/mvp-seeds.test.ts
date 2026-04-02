@@ -5,7 +5,9 @@ import { describe, it, expect } from "vitest";
 import { SimEntitySchema } from "../entity/index.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const seedsDir = resolve(__dirname, "../../../../data/seeds");
+// packages/engine/src/__tests__/ → packages/engine/ → monorepo root
+const engineRoot = resolve(__dirname, "../..");
+const seedsDir = resolve(engineRoot, "../../data/seeds");
 
 function readSeed(file: string) {
   const raw = readFileSync(resolve(seedsDir, file), "utf-8");
