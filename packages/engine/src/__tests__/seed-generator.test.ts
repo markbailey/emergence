@@ -135,21 +135,21 @@ describe("generateSimFromSeed", () => {
     });
     await expect(
       generateSimFromSeed("seed", "human", nullClient),
-    ).rejects.toThrow("Expected JSON object");
+    ).rejects.toThrow("Expected JSON object from Claude, got null");
 
     const arrayClient = mockClient({
       content: [{ type: "text" as const, text: "[1, 2, 3]" }],
     });
     await expect(
       generateSimFromSeed("seed", "human", arrayClient),
-    ).rejects.toThrow("Expected JSON object");
+    ).rejects.toThrow("Expected JSON object from Claude, got array");
 
     const stringClient = mockClient({
       content: [{ type: "text" as const, text: '"just a string"' }],
     });
     await expect(
       generateSimFromSeed("seed", "human", stringClient),
-    ).rejects.toThrow("Expected JSON object");
+    ).rejects.toThrow("Expected JSON object from Claude, got string");
   });
 
   it("strips markdown code fences from Claude response", async () => {

@@ -75,7 +75,8 @@ export async function generateSimFromSeed(
   try {
     const raw: unknown = JSON.parse(jsonText);
     if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
-      throw new Error("Expected JSON object from Claude, got " + typeof raw);
+      const rawType = Array.isArray(raw) ? "array" : raw === null ? "null" : typeof raw;
+      throw new Error("Expected JSON object from Claude, got " + rawType);
     }
     parsed = raw as Record<string, unknown>;
   } catch (e) {
