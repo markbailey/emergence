@@ -81,15 +81,17 @@ describe("generateSimFromSeed", () => {
     );
   });
 
-  it("passes seed and species into the prompt", async () => {
+  it("passes seed and species into the user message", async () => {
     const client = mockClient(mockResponse(validProfile()));
 
     await generateSimFromSeed("grumpy wizard", "elf", client);
 
     const call = client.messages.create.mock.calls[0][0];
-    const prompt: string = call.messages[0].content;
-    expect(prompt).toContain("grumpy wizard");
-    expect(prompt).toContain("elf");
+    const userMsg: string = call.messages[0].content;
+    expect(userMsg).toContain("grumpy wizard");
+    expect(userMsg).toContain("elf");
+    // Format instructions live in the system message, not user message
+    expect(call.system).toBeDefined();
   });
 
   it("species is set on the returned entity", async () => {
@@ -117,14 +119,14 @@ describe("generateSimFromSeed", () => {
     );
   });
 
-  it("throws when Claude response text is not valid JSON", async () => {
+  it("throws descriptive error when Claude response text is not valid JSON", async () => {
     const client = mockClient({
       content: [{ type: "text", text: "not json at all" }],
     });
 
     await expect(
       generateSimFromSeed("seed", "human", client),
-    ).rejects.toThrow();
+    ).rejects.toThrow("Failed to parse Claude response as JSON:");
   });
 
   // --- Model assignment tests ---

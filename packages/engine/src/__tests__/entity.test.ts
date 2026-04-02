@@ -33,7 +33,7 @@ function validEntity(): SimEntity {
     quirks: ["hums when nervous", "collects stones"],
     schedule_tendency: "early_riser",
     appearance: "tall with red hair",
-    model: "claude-sonnet-4-20250514",
+    model: "claude-sonnet-4-6",
   };
 }
 

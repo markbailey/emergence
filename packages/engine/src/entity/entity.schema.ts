@@ -1,5 +1,13 @@
 import { z } from "zod";
 
+/** Known Claude model identifiers. */
+export const CLAUDE_MODELS = [
+  "claude-haiku-4-5-20251001",
+  "claude-sonnet-4-6",
+  "claude-opus-4-6",
+] as const;
+export type ClaudeModel = (typeof CLAUDE_MODELS)[number];
+
 /** Personality traits, each 0-100. */
 export const PersonalityProfileSchema = z.object({
   introversion: z.number().min(0).max(100),
@@ -41,6 +49,6 @@ export const SimEntitySchema = z.object({
   quirks: z.string().array(),
   schedule_tendency: z.string(),
   appearance: z.string(),
-  model: z.string(),
+  model: z.enum(CLAUDE_MODELS),
 });
 export type SimEntity = z.infer<typeof SimEntitySchema>;

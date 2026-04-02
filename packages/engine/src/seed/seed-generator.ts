@@ -9,7 +9,7 @@ import {
 /**
  * Generate a full sim entity from a seed description by calling Claude.
  *
- * @param seed    - free-text description that steers character generation
+ * @param seed    - Must be trusted input; do not pass unsanitized user content.
  * @param species - the species of the sim entity
  * @param client  - optional Anthropic client (pass a mock for tests)
  */
@@ -23,12 +23,7 @@ export async function generateSimFromSeed(
   const response = await anthropic.messages.create({
     model: "claude-sonnet-4-6",
     max_tokens: 2048,
-    messages: [
-      {
-        role: "user",
-        content: `Generate a sim character profile as JSON based on this seed: "${seed}"
-
-The character is a ${species}. Return ONLY valid JSON with these exact fields:
+    system: `You generate sim character profiles. Return ONLY valid JSON with these exact fields:
 {
   "name": "full name",
   "age": number,
@@ -53,6 +48,10 @@ The character is a ${species}. Return ONLY valid JSON with these exact fields:
   "schedule_tendency": "description of daily schedule preference",
   "appearance": "physical appearance description"
 }`,
+    messages: [
+      {
+        role: "user",
+        content: `Seed: ${seed}\nSpecies: ${species}`,
       },
     ],
   });
@@ -69,7 +68,15 @@ The character is a ${species}. Return ONLY valid JSON with these exact fields:
     jsonText = jsonText.replace(/^```(?:json)?\s*/, "").replace(/\s*```$/, "");
   }
 
-  const parsed = JSON.parse(jsonText);
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(jsonText);
+  } catch (e) {
+    throw new Error(
+      "Failed to parse Claude response as JSON: " +
+        (e instanceof Error ? e.message : String(e)),
+    );
+  }
 
   // Build the full entity with defaults and computed fields
   const entity = {

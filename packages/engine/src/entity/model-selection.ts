@@ -1,4 +1,4 @@
-import type { PersonalityProfile } from "./entity.schema.js";
+import type { PersonalityProfile, ClaudeModel } from "./entity.schema.js";
 
 /**
  * Select a Claude model based on personality complexity.
@@ -7,7 +7,7 @@ import type { PersonalityProfile } from "./entity.schema.js";
  * Complex (neuroticism >60 OR (agreeableness <40 AND curiosity >60)) → opus
  * Otherwise moderate → sonnet
  */
-export function selectModel(personality: PersonalityProfile): string {
+export function selectModel(personality: PersonalityProfile): ClaudeModel {
   const { curiosity, neuroticism, agreeableness } = personality;
 
   // Simple personality → lightweight model
